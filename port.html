@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KATHIRESAN | UI/UX Designer</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --yellow: #4e28f5;
+            --black: #080808;
+            --white: #FFFFFF;
+            --grey: #BDBDBD;
+            --card: #151515;
+        }
+
+        body {
+            background: var(--black);
+            color: var(--white);
+            font-family: Arial, sans-serif;
+        }
+
+        /* NAVBAR */
+
+        header {
+            width: 100%;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #080808;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #292929;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--yellow);
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            margin-left: 25px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        nav a:hover {
+            color: var(--yellow);
+        }
+
+        /* HOME */
+
+        .hero {
+            min-height: 88vh;
+            padding: 70px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-content small {
+            color: var(--yellow);
+            letter-spacing: 4px;
+            font-size: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(45px, 6vw, 78px);
+            line-height: 1.1;
+            margin: 25px 0;
+        }
+
+        .hero h1 span {
+            color: var(--yellow);
+        }
+
+        .hero h3 {
+            font-size: 25px;
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            color: var(--grey);
+            font-size: 17px;
+            line-height: 1.8;
+            max-width: 500px;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 15px 30px;
+            background: var(--yellow);
+            color: black;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: .4s;
+        }
+
+        .btn:hover {
+            background: white;
+            transform: translateY(-6px);
+            box-shadow: 0 8px 30px #F5C92870;
+        }
+
+        /* PROFILE IMAGE */
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 430px;
+            height: 510px;
+            object-fit: cover;
+            object-position: center top;
+            border: 5px solid var(--yellow);
+            border-radius: 12px;
+            box-shadow: 15px 15px 0 #292929;
+            transition: .5s;
+        }
+
+        .hero-image img:hover {
+            transform: scale(1.04);
+            box-shadow: 20px 20px 0 var(--yellow);
+        }
+
+        /* COMMON SECTIONS */
+
+        section {
+            padding: 90px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 40px;
+            margin-bottom: 50px;
+        }
+
+        .section-title span {
+            color: var(--yellow);
+        }
+
+        /* ABOUT */
+
+        .about {
+            background: #101010;
+        }
+
+        .about-content {
+            max-width: 850px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .about-content h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .about-content p {
+            color: var(--grey);
+            line-height: 1.9;
+            font-size: 16px;
+        }
+
+        /* SKILLS */
+
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .skill-card {
+            background: var(--card);
+            padding: 35px 15px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #333;
+            transition: .4s;
+        }
+
+        .skill-card h3 {
+            color: white;
+            margin-bottom: 12px;
+        }
+
+        .skill-card p {
+            color: var(--grey);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--yellow);
+            box-shadow: 0 10px 30px #F5C92835;
+        }
+
+        /* PROJECTS */
+
+        .projects {
+            background: #101010;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .project-card {
+            background: var(--card);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #333;
+            transition: .4s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-12px);
+            border-color: var(--yellow);
+            box-shadow: 0 15px 35px #F5C92840;
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            transition: .5s;
+        }
+
+        .project-card:hover img {
+            transform: scale(1.06);
+        }
+
+        .project-info {
+            padding: 25px;
+        }
+
+        .project-info h3 {
+            margin-bottom: 12px;
+        }
+
+        .project-info p {
+            color: var(--grey);
+            line-height: 1.7;
+        }
+
+        .project-info a {
+            display: inline-block;
+            margin-top: 18px;
+            color: var(--yellow);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* CONTACT */
+
+        .contact {
+            text-align: center;
+        }
+
+        .contact form {
+            max-width: 600px;
+            margin: auto;
+        }
+
+        .contact input,
+        .contact textarea {
+            width: 100%;
+            padding: 16px;
+            margin-bottom: 18px;
+            background: #181818;
+            color: white;
+            border: 1px solid #444;
+            border-radius: 6px;
+            outline: none;
+            font-size: 15px;
+            font-family: Arial;
+        }
+
+        .contact input:focus,
+        .contact textarea:focus {
+            border-color: var(--yellow);
+            box-shadow: 0 0 12px #F5C92840;
+        }
+
+        .contact textarea {
+            height: 140px;
+            resize: none;
+        }
+
+        .contact button {
+            padding: 16px 40px;
+            background: var(--yellow);
+            color: black;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .4s;
+        }
+
+        .contact button:hover {
+            background: white;
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px #F5C92850;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 30px;
+            text-align: center;
+            background: #050505;
+            color: var(--grey);
+            border-top: 1px solid #292929;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 900px) {
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero p {
+                margin: auto;
+            }
+
+            .hero-image img {
+                max-width: 380px;
+                height: 450px;
+            }
+
+            .skill-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .project-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 550px) {
+
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            nav a {
+                margin: 0;
+                font-size: 12px;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .hero-image img {
+                height: 380px;
+            }
+
+            .skill-grid,
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header>
+
+        <div class="logo">KATHIR<span>.</span></div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+    </header>
+
+
+    <!-- HOME SECTION -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <small>WELCOME TO MY PORTFOLIO</small>
+
+            <h1>
+                I'M <span>KATHIRESAN</span>
+            </h1>
+
+            <h3>UI/UX Designer</h3>
+
+            <p>
+                I design modern, creative and user-friendly
+                digital experiences. My passion is turning
+                ideas into meaningful designs.
+            </p>
+
+            <a href="#projects" class="btn">
+                Explore My Work ↗️
+            </a>
+
+        </div>
+
+        <div class="hero-image">
+
+            <!-- CHANGE YOUR PROFILE PHOTO HERE -->
+
+            <img src=resume,img.jpeg alt="Kathiresan Profile">
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+
+    <section class="about" id="about">
+
+        <h2 class="section-title">
+            ABOUT <span>ME</span>
+        </h2>
+
+        <div class="about-content">
+
+            <h3>Creative UI/UX Designer</h3>
+
+            <p>
+                Hello! I'm kathiresan, a passionate UI/UX Designer.
+                I have completed B.Sc IT.
+
+                I enjoy designing attractive interfaces,
+                wireframes and interactive prototypes.
+
+                My goal is to create simple, useful and
+                user-friendly digital experiences.
+            </p>
+
+            <a href="#contact" class="btn">
+                Let's Talk
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- SKILLS SECTION -->
+
+    <section id="skills">
+
+        <h2 class="section-title">
+            MY <span>SKILLS</span>
+        </h2>
+
+        <div class="skill-grid">
+
+            <div class="skill-card">
+                <h3>Figma</h3>
+                <p>UI Design</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Wireframing</h3>
+                <p>Layout Planning</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Prototyping</h3>
+                <p>Interactive Design</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>User Research</h3>
+                <p>User Experience</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROJECTS SECTION -->
+
+    <section class="projects" id="projects">
+
+        <h2 class="section-title">
+            MY <span>PROJECTS</span>
+        </h2>
+
+        <div class="project-grid">
+
+            <div class="project-card">
+
+                <img src="Cartoon Food Delivery Rider with Route Pin.png" alt="food delivery App">
+
+                <div class="project-info">
+
+                    <h3>Shopping App</h3>
+
+                    <p>
+                        Modern shopping application
+                        UI/UX design with user-friendly features.
+                    </p>
+
+                    <a
+                        href="https://www.figma.com/design/Yp9zT6Zh6VPGM7IiJtG4Jd/Untitled?node-id=0-1&t=lXTOHyYHXis1RrSO-1">View
+                        Project ↗️</a>
+
+                </div>
+
+            </div>
+
+
+            <div class="project-card">
+
+                <img src="project img.jpeg" alt="petrol pump Website">
+
+                <div class="project-info">
+
+                    <h3>Petrol bump Website</h3>
+
+                    <p>
+                        Creative and premium restaurant
+                        website interface design.
+                    </p>
+
+                    <a href="#">View Project ↗️</a>
+
+                </div>
+
+            </div>
+
+
+            <div class="project-card">
+
+                <img src="Screenshot 2026-11-25 122505.png" alt="Website Design">
+
+                <div class="project-info">
+
+                    <h3>Website Design</h3>
+
+                    <p>
+                        Clean and modern website
+                        user interface design.
+                    </p>
+
+                    <a
+                        href="https://www.figma.com/design/Yp9zT6Zh6VPGM7IiJtG4Jd/Untitled?node-id=151-46&t=lXTOHyYHXis1RrSO-1">View
+                        Project ↗️</a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT SECTION -->
+
+    <section class="contact" id="contact">
+
+        <h2 class="section-title">
+            CONTACT <span>ME</span>
+        </h2>
+
+        <form id="contactForm">
+
+            <input type="text" id="name" placeholder="Your Name" required>
+
+            <input type="email" id="email" placeholder="Your Email" required>
+
+            <textarea id="message" placeholder="Write Your Message..." required></textarea>
+
+            <button type="submit">
+                SEND MESSAGE ↗️
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>© 2026 kathiresan | UI/UX Designer</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        document.getElementById("contactForm")
+            .addEventListener("submit", function (event) {
+
+                event.preventDefault();
+
+                let name = document.getElementById("name").value;
+
+                let message = document.getElementById("message").value;
+
+                alert(
+                    "Thank You " + name +
+                    "!\n\nYour Message:\n" + message
+                );
+
+                this.reset();
+
+            });
+
+    </script>
+
+</body>
+
+</html>
